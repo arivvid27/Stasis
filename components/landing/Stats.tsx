@@ -17,7 +17,7 @@ const PRIMARY: StatDef[] = [
   { label: "ops / sec, total",      value: 970338, compact: true, foot: "50 agents, flat out, 10s" },
   { label: "ops / sec, per agent",  value: 19407,  compact: true, foot: "stable across the burst" },
   { label: "events / sec read",     value: 44758,  compact: true, foot: "single Python reader" },
-  { label: "events dropped",        value: 1506,   compact: true, foot: "of 456,232 emitted · 0.33%" },
+  { label: "lost to a full ring",        value: 1506,   compact: true, foot: "0.33% · rate-limited events not counted" },
 ];
 
 const DELIVERY: StatDef[] = [
@@ -27,8 +27,8 @@ const DELIVERY: StatDef[] = [
 ];
 
 const TESTS: StatDef[] = [
-  { label: "unprivileged tests",    value: 448 },
-  { label: "privileged eBPF tests", value: 66 },
+  { label: "tests passing without root", value: 523 },
+  { label: "skipped without root",       value: 94, foot: "mostly eBPF tests" },
   { label: "attack scenarios",      value: 15, foot: "detected 15 / 15, see caveats" },
 ];
 
@@ -114,13 +114,14 @@ export function Stats() {
             <br />
             <em>970k ops/sec.</em>
             <br />
-            0.33% dropped.
+            0.33% lost to a full ring.
           </Reveal>
           <Reveal as="div" delay={120} className="copy">
             <p>
               The load test spins up 50 concurrent helper agents, each hammering the
-              filesystem and the network for ten seconds, while CASSANDRA attaches 65
-              probes and scores every call. These are the numbers from a single
+              filesystem and the network for ten seconds, while Stasis watches
+              with its kernel probes. Repeated opens are coalesced and bulk
+              events are rate limited. These are the numbers from a single
               24 core WSL2 host, kernel&nbsp;6.18.
             </p>
             <p className="meta mt-5">

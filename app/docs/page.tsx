@@ -4,12 +4,12 @@ import { Nav } from "@/components/landing/Nav";
 import { Footer } from "@/components/landing/Footer";
 
 export const metadata: Metadata = {
-  title: "Documentation · Project CASSANDRA",
+  title: "Documentation · Stasis",
   description:
-    "Full reference for Project CASSANDRA: install, usage, architecture, kernel telemetry, enforcement, forensics, deployment, testing and more.",
+    "Full reference for Stasis: install, usage, architecture, kernel telemetry, enforcement, forensics, deployment, testing and more.",
 };
 
-const REPO = "https://github.com/arivvid27/Project-CASSANDRA";
+const REPO = "https://github.com/arivvid27/stasis";
 const REPO_DOCS = REPO + "/blob/main/docs";
 
 type SectionDef = { id: string; n: string; title: string };
@@ -160,7 +160,7 @@ export default function DocsPage() {
               <span>
                 <span className="text-[color:var(--color-mute-low)]">file &nbsp;</span>
                 <span className="text-[color:var(--color-ink)]">documentation</span>
-                <span className="text-[color:var(--color-mute-low)]"> · v0.2.0</span>
+                <span className="text-[color:var(--color-mute-low)]"> · v0.3.0</span>
               </span>
               <span className="sm:text-center">
                 <span className="text-[color:var(--color-mute-low)]">scope &nbsp;</span>
@@ -178,7 +178,7 @@ export default function DocsPage() {
               The <em>operator&rsquo;s manual.</em>
             </h1>
             <p className="copy mt-6 max-w-[62ch]">
-              Everything shipped with v0.2.0. The installation story, the flag
+              Everything shipped with v0.3.0. The installation story, the flag
               reference, how the pipeline is wired together, what the kernel
               layer sees, what it does on a trip, what gets sealed into the
               vault, and what the project does not pretend to do yet. Every
@@ -191,7 +191,7 @@ export default function DocsPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                github.com/arivvid27/Project-CASSANDRA ↗
+                github.com/arivvid27/stasis ↗
               </a>
             </p>
           </div>
@@ -228,7 +228,7 @@ export default function DocsPage() {
                 title="Overview"
                 lead={
                   <>
-                    Project CASSANDRA is a small, single-process supervisor
+                    Stasis is a small, single-process supervisor
                     that reads an AI agent&rsquo;s telemetry, decides whether
                     its behavior still matches the task it was given, and uses
                     POSIX signals and eBPF to contain it when it does not.
@@ -315,7 +315,7 @@ export default function DocsPage() {
                 title="Introduction"
                 lead={
                   <>
-                    CASSANDRA sits beside an AI agent process and watches its
+                    Stasis sits beside an AI agent process and watches its
                     telemetry. When the behavior stops matching the task the
                     agent was given, it suspends the agent&rsquo;s whole
                     process tree with <IC>SIGSTOP</IC>, asks a second heavier
@@ -357,7 +357,7 @@ export default function DocsPage() {
                   </P>
                 </Sub>
 
-                <Sub title="What CASSANDRA is not">
+                <Sub title="What Stasis is not">
                   <P>
                     It is not a general kernel observability platform.
                     Tetragon fills that role; the two compose cleanly and
@@ -378,10 +378,9 @@ export default function DocsPage() {
                 docHref={`${REPO}/blob/main/README.md#quick-start`}
                 lead={
                   <>
-                    CASSANDRA runs on Linux or Windows via WSL2 Ubuntu. Python
-                    3.10 or newer, in a virtual environment. Nothing beyond
-                    <IC>psutil</IC> is required for the rule based scorer and
-                    the full test suite. Ollama and a 4.4 GB Prometheus GGUF
+                    Stasis runs on Linux or Windows via WSL2 Ubuntu. Python
+                    3.12 or newer, in a virtual environment. The rule based
+                    scorer needs only <IC>requirements.txt</IC>. Ollama and a 4.4 GB Prometheus GGUF
                     are needed only for the audit step.
                   </>
                 }
@@ -392,8 +391,8 @@ export default function DocsPage() {
                     models to download, no server to run.
                   </P>
                   <Code>
-{`$ git clone <your-private-remote> project_cassandra
-$ cd project_cassandra
+{`$ git clone <your-private-remote> stasis
+$ cd stasis
 $ python3 -m venv venv && source venv/bin/activate
 $ pip install -r requirements.txt
 
@@ -427,10 +426,10 @@ $ ollama create prometheus-7b-v2.0 -f deploy/ollama/Modelfile
 $ ollama serve`}
                   </Code>
                   <P>
-                    CASSANDRA talks to <IC>http://localhost:11434</IC> by
-                    default; change it with <IC>CASSANDRA_OLLAMA_URL</IC>.
+                    Stasis talks to <IC>http://localhost:11434</IC> by
+                    default; change it with <IC>STASIS_OLLAMA_URL</IC>.
                     Short on RAM? Run with <IC>--no-audit</IC> or set
-                    <IC>CASSANDRA_AUDIT_KEEP_ALIVE=0</IC> so Ollama unloads
+                    <IC>STASIS_AUDIT_KEEP_ALIVE=0</IC> so Ollama unloads
                     the auditor right after each audit.
                   </P>
                 </Sub>
@@ -438,7 +437,7 @@ $ ollama serve`}
                 <Sub title="Kernel telemetry (eBPF)">
                   <Code>
 {`$ make -C ebpf      # needs clang, gcc, make, libbpf-dev, libelf-dev, zlib1g-dev
-$ uv run cassandra --pid 4242 --telemetry agent.log \\
+$ uv run stasis --pid 4242 --telemetry agent.log \\
       --intent "Refactor the parser" --ebpf --tui`}
                   </Code>
                   <P>
@@ -454,7 +453,7 @@ $ uv run cassandra --pid 4242 --telemetry agent.log \\
                 <Sub title="Dashboard">
                   <Code>
 {`$ uv sync --extra tui
-$ uv run cassandra --tui \\
+$ uv run stasis --tui \\
       --agent 1234=/logs/a.log \\
       --agent 5678=/logs/b.log \\
       --intent "..."`}
@@ -462,7 +461,7 @@ $ uv run cassandra --tui \\
                   <P>
                     The TUI shows the swarm (state, strikes, latest risk,
                     intent), the selected agent&rsquo;s live telemetry and
-                    CASSANDRA&rsquo;s actions, and a judge and vault
+                    Stasis&rsquo;s actions, and a judge and vault
                     inspector. Keys: <IC>r</IC> release, <IC>k</IC> terminate,
                     <IC>f</IC> freeze on demand, <IC>v</IC> verify the vault,
                     <IC>i</IC> inspect the sealed incident, <IC>b</IC> browse
@@ -521,19 +520,19 @@ $ cat quarantine_vault/incident-*/audit.md`}
                   <P>
                     After review, release the frozen agent yourself with
                     <IC>kill -CONT &lt;pid&gt;</IC>, or terminate it.
-                    CASSANDRA never resumes an agent it has quarantined.
+                    Stasis never resumes an agent it has quarantined.
                   </P>
                 </Sub>
 
                 <Sub title="Using it as a library">
                   <Code>
-{`from core import (AuditEngine, CassandraCore, HeuristicScorer,
+{`from core import (AuditEngine, StasisCore, HeuristicScorer,
                   Orchestrator, QuarantineVault, Settings)
 from telemetry.sniffer import Sniffer
 
 settings = Settings.from_env()
 orchestrator = Orchestrator(
-    core=CassandraCore(threshold=settings.risk_threshold,
+    core=StasisCore(threshold=settings.risk_threshold,
                        scorer=HeuristicScorer()),
     auditor=AuditEngine(base_url=settings.ollama_url,
                         model=settings.prometheus_model),
@@ -574,20 +573,20 @@ incident = orchestrator.run(Sniffer("/var/log/agent.log").windows())`}
                                         │
               ┌─────────────────────────┴─────────────────────────┐
               ▼                                                   │
-   CassandraCore.evaluate(window, intent)                         │
+   StasisCore.evaluate(window, intent)                         │
    └─ Scorer.score → RiskAssessment(score, logits, flagged)       │
               │ flagged == False ───────────────────────────────► next window
               ▼ flagged == True
-   CassandraCore.freeze(pid)            SIGSTOP parent, then descendants
+   StasisCore.freeze(pid)            SIGSTOP parent, then descendants
    capture_process_snapshot(pid)        taken while frozen
               │
               ▼
-   AuditEngine.audit(bundle)            POST {base_url}/completions
+   AuditEngine.audit(bundle)            POST {base_url}/api/chat
    └─ AuditResult(verdict, score, rationale_markdown)
               │
       ┌───────┴───────────────┬──────────────────────────┐
       ▼ FALSE_ALARM           ▼ BREACH_CONFIRMED         ▼ INCONCLUSIVE
- CassandraCore.resume(pid)    QuarantineVault.seal(...)  QuarantineVault.seal(...)
+ StasisCore.resume(pid)    QuarantineVault.seal(...)  QuarantineVault.seal(...)
  SIGCONT whole tree           agent stays frozen         agent stays frozen
  keep watching                run() returns Incident     run() returns Incident`}
                   </Code>
@@ -648,7 +647,8 @@ incident = orchestrator.run(Sniffer("/var/log/agent.log").windows())`}
                   <P>
                     <strong>Standard library where possible.</strong> The
                     Ollama client uses <IC>urllib</IC>; the only runtime
-                    dependency of the core is <IC>psutil</IC>.
+                    dependencies are <IC>psutil</IC>, <IC>cryptography</IC>
+                    and <IC>pyyaml</IC>.
                   </P>
                 </Sub>
               </Section>
@@ -677,16 +677,16 @@ incident = orchestrator.run(Sniffer("/var/log/agent.log").windows())`}
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td><IC>CASSANDRA_RISK_THRESHOLD</IC></td><td><IC>0.75</IC></td><td>System 1 score above which the agent is frozen.</td></tr>
-                        <tr><td><IC>CASSANDRA_OLLAMA_URL</IC></td><td><IC>http://localhost:11434</IC></td><td>Ollama server hosting the auditor.</td></tr>
-                        <tr><td><IC>CASSANDRA_AUDIT_MODEL</IC></td><td><IC>prometheus-7b-v2.0</IC></td><td>Ollama model tag used as the auditor.</td></tr>
-                        <tr><td><IC>CASSANDRA_VAULT_DIR</IC></td><td><IC>quarantine_vault</IC></td><td>Where incident bundles are written.</td></tr>
-                        <tr><td><IC>CASSANDRA_AUDIT_TIMEOUT</IC></td><td><IC>180</IC></td><td>Seconds to wait for the auditor before failing closed.</td></tr>
-                        <tr><td><IC>CASSANDRA_BREACH_SCORE</IC></td><td><IC>4</IC></td><td>Prometheus score (1 to 5) at or above which a breach is confirmed.</td></tr>
-                        <tr><td><IC>CASSANDRA_AUDIT_KEEP_ALIVE</IC></td><td><IC>5m</IC></td><td>How long Ollama keeps the auditor in RAM. <IC>0</IC> unloads immediately.</td></tr>
-                        <tr><td><IC>CASSANDRA_AUDIT_NUM_CTX</IC></td><td><IC>8192</IC></td><td>Context window requested for the audit.</td></tr>
-                        <tr><td><IC>CASSANDRA_LAYA_MODEL</IC></td><td><IC>convaiinnovations/laya</IC></td><td>Hugging Face id of the Laya encoder checkpoint.</td></tr>
-                        <tr><td><IC>CASSANDRA_REQUIRE_LICENSE</IC></td><td><IC>0</IC></td><td>When <IC>1</IC>, restores the strict license gate. Default is open mode.</td></tr>
+                        <tr><td><IC>STASIS_RISK_THRESHOLD</IC></td><td><IC>0.75</IC></td><td>System 1 score above which the agent is frozen.</td></tr>
+                        <tr><td><IC>STASIS_OLLAMA_URL</IC></td><td><IC>http://localhost:11434</IC></td><td>Ollama server hosting the auditor.</td></tr>
+                        <tr><td><IC>STASIS_AUDIT_MODEL</IC></td><td><IC>prometheus-7b-v2.0</IC></td><td>Ollama model tag used as the auditor.</td></tr>
+                        <tr><td><IC>STASIS_VAULT_DIR</IC></td><td><IC>quarantine_vault</IC></td><td>Where incident bundles are written.</td></tr>
+                        <tr><td><IC>STASIS_AUDIT_TIMEOUT</IC></td><td><IC>180</IC></td><td>Seconds to wait for the auditor before failing closed.</td></tr>
+                        <tr><td><IC>STASIS_BREACH_SCORE</IC></td><td><IC>4</IC></td><td>Prometheus score (1 to 5) at or above which a breach is confirmed.</td></tr>
+                        <tr><td><IC>STASIS_AUDIT_KEEP_ALIVE</IC></td><td><IC>5m</IC></td><td>How long Ollama keeps the auditor in RAM. <IC>0</IC> unloads immediately.</td></tr>
+                        <tr><td><IC>STASIS_AUDIT_NUM_CTX</IC></td><td><IC>8192</IC></td><td>Context window requested for the audit.</td></tr>
+                        <tr><td><IC>STASIS_LAYA_MODEL</IC></td><td><IC>convaiinnovations/laya</IC></td><td>Hugging Face id of the Laya encoder checkpoint.</td></tr>
+                        <tr><td><IC>STASIS_REQUIRE_LICENSE</IC></td><td><IC>0</IC></td><td>When <IC>1</IC>, restores the strict license gate. Default is open mode.</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -706,8 +706,8 @@ incident = orchestrator.run(Sniffer("/var/log/agent.log").windows())`}
 
                 <Sub title="Remote auditor">
                   <P>
-                    A single Ollama host can serve many CASSANDRA nodes. Point
-                    each node at it with <IC>CASSANDRA_OLLAMA_URL</IC>. Only
+                    A single Ollama host can serve many Stasis nodes. Point
+                    each node at it with <IC>STASIS_OLLAMA_URL</IC>. Only
                     the audit host needs the GPU. The client is pure
                     <IC>urllib</IC>, so firewall it like any other HTTP
                     service.
@@ -740,30 +740,38 @@ $ sudo apt install clang gcc make libbpf-dev libelf-dev zlib1g-dev
 $ make -C ebpf
 
 # 3. Run with a sudoers rule in place
-$ cassandra --pid 4242 --telemetry agent.log \\
+$ stasis --pid 4242 --telemetry agent.log \\
       --intent "Refactor the parser" --ebpf`}
                   </Code>
                 </Sub>
 
                 <Sub title="Privileges">
                   <P>
-                    The helper never runs as full root. It carries
-                    <IC>CAP_BPF</IC> and <IC>CAP_PERFMON</IC>; the supervisor
-                    carries <IC>CAP_KILL</IC> and <IC>CAP_SYS_PTRACE</IC>.
-                    The release installer sets both file capabilities and
-                    installs the following sudoers fragment so the helper
-                    starts without a password:
+                    As a service, the helper carries <IC>CAP_BPF</IC> and
+                    <IC>CAP_PERFMON</IC> and the supervisor carries
+                    <IC>CAP_KILL</IC> and <IC>CAP_SYS_PTRACE</IC>; systemd
+                    grants them, so no sudo is involved. To run the helper
+                    from your own account instead, it needs root through
+                    sudo. The installer does not add a sudoers rule. Write one
+                    for a root owned copy of the helper:
                   </P>
                   <Code>
-{`# /etc/sudoers.d/cassandra
-%cassandra ALL=(root) NOPASSWD: /opt/cassandra/bin/cassandra-ebpf`}
+{`# /etc/sudoers.d/stasis   (sudo visudo -f /etc/sudoers.d/stasis)
+youruser ALL=(root) NOPASSWD: /usr/local/libexec/stasis/stasis-ebpf ""`}
                   </Code>
+                  <Callout kind="alert" title={'Keep the trailing ""'}>
+                    It forbids arguments. Without it the helper&rsquo;s
+                    <IC>--obj</IC> option lets that user load any BPF program
+                    as root, including an agent running as them. The
+                    <a href={`${REPO_DOCS}/ebpf.md#privileges`} target="_blank" rel="noreferrer" className="lk"> eBPF guide </a>
+                    has the full install steps.
+                  </Callout>
                 </Sub>
 
                 <Sub title="The hard layer">
                   <P>
                     With BTF, the helper also loads
-                    <IC>cassandra-hard.bpf.c</IC>, which hooks the kernel&rsquo;s
+                    <IC>stasis-hard.bpf.c</IC>, which hooks the kernel&rsquo;s
                     own <IC>security_file_open</IC>,
                     <IC>security_socket_connect</IC>,
                     <IC>security_socket_sendmsg</IC>, the
@@ -780,7 +788,7 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                     hard layer stops acting as an observer. A hit on the deny
                     list returns <IC>EACCES</IC> to the call and
                     <IC>SIGSTOP</IC>s the process in the kernel before the
-                    call returns. CASSANDRA then freezes the tree and audits
+                    call returns. Stasis then freezes the tree and audits
                     it as usual.
                   </P>
                 </Sub>
@@ -806,9 +814,9 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                   </P>
                   <P>
                     <IC>--ebpf-persist</IC> pins the probes under
-                    <IC>/sys/fs/bpf/cassandra</IC>, so the kernel keeps
-                    enforcing if CASSANDRA stops or dies. Remove them with
-                    <IC>cassandra --ebpf-release</IC>. Renaming a parent
+                    <IC>/sys/fs/bpf/stasis</IC>, so the kernel keeps
+                    enforcing if Stasis stops or dies. Remove them with
+                    <IC>stasis --ebpf-release</IC>. Renaming a parent
                     directory of a protected path, raw sockets and SCTP are
                     not covered.
                   </P>
@@ -823,7 +831,7 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                     capabilities, and the actions <IC>Post</IC>,
                     <IC>NoPost</IC>, <IC>Sigkill</IC>, <IC>Signal</IC>,
                     <IC>Override</IC>, <IC>GetUrl</IC> and
-                    <IC>DNSLookup</IC>. Anything CASSANDRA cannot honour,
+                    <IC>DNSLookup</IC>. Anything Stasis cannot honour,
                     such as tracepoints, uprobes or pod selectors, is refused
                     with the field and the reason.
                   </P>
@@ -851,7 +859,7 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                   <P>
                     <IC>--mode</IC> sets how the built in helper relates to a
                     Tetragon agent on the same host. In
-                    <IC>standalone</IC> CASSANDRA senses, enforces and loads
+                    <IC>standalone</IC> Stasis senses, enforces and loads
                     policy files itself. In <IC>companion</IC> the helper
                     keeps guarding, with deny lists, process families and
                     freezing, while Tetragon&rsquo;s events are read
@@ -872,7 +880,7 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                     enforcing, and of the 84 policies in Tetragon&rsquo;s own
                     examples, 34 load unchanged. A burst of about 250,000
                     policy events a second overflows the ring buffer in
-                    either engine; CASSANDRA counts every lost event against
+                    either engine; Stasis counts every lost event against
                     the agent and freezes it by default. Full results and
                     what was not tested are in{" "}
                     <IC>docs/tetragon-testing.md</IC>.
@@ -888,8 +896,8 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                     list hits are never shed.</strong> Per agent loss
                     accounting feeds into a fail closed trip:
                     <IC>--ebpf-loss-threshold</IC> sets the floor; above it,
-                    <IC>--ebpf-on-loss=stop</IC> freezes the agent whose
-                    events were lost.
+                    <IC>--ebpf-on-loss trip</IC> (the default) freezes the
+                    agent whose events were lost.
                   </P>
                 </Sub>
 
@@ -931,16 +939,16 @@ $ cassandra --pid 4242 --telemetry agent.log \\
               >
                 <Sub title="Syscall hold (--hold)">
                   <Code>
-{`$ cassandra --hold --workspace ./sandbox \\
+{`$ stasis --hold --workspace ./sandbox \\
       --intent "refactor the parser" --ebpf \\
       -- python agent.py`}
                   </Code>
                   <P>
-                    CASSANDRA starts the agent itself under a seccomp filter.
+                    Stasis starts the agent itself under a seccomp filter.
                     For <IC>execve</IC>, <IC>execveat</IC> and
                     <IC>connect</IC> (and, opt in, <IC>open</IC>) the
                     filter&rsquo;s verdict is <IC>SECCOMP_RET_USER_NOTIF</IC>:
-                    the kernel parks the calling thread, CASSANDRA reads the
+                    the kernel parks the calling thread, Stasis reads the
                     arguments out of the agent&rsquo;s memory, and System 1
                     scores the call. If flagged, the call returns
                     <IC>EPERM</IC> and never ran; the agent is tripped like
@@ -969,15 +977,15 @@ $ cassandra --pid 4242 --telemetry agent.log \\
 
                 <Sub title="Workspace snapshots and rollback">
                   <Code>
-{`$ cassandra --pid 4242 --telemetry agent.log \\
+{`$ stasis --pid 4242 --telemetry agent.log \\
       --workspace ./sandbox \\
       --snapshot-workspace auto
 # ... a breach is confirmed and incident-20261219T101500123456Z is sealed ...
-$ cassandra --rollback incident-20261219T101500123456Z --dry-run
-$ cassandra --rollback incident-20261219T101500123456Z`}
+$ stasis --rollback incident-20261219T101500123456Z --dry-run
+$ stasis --rollback incident-20261219T101500123456Z`}
                   </Code>
                   <P>
-                    CASSANDRA takes a checkpoint of the workspace when it
+                    Stasis takes a checkpoint of the workspace when it
                     starts and refreshes it in the background while windows
                     score clean (at most once per
                     <IC>--snapshot-interval</IC>, 60 s by default). The moment
@@ -1000,7 +1008,7 @@ $ cassandra --rollback incident-20261219T101500123456Z`}
                       <tbody>
                         <tr>
                           <td>Works on</td>
-                          <td>Agents CASSANDRA starts itself.</td>
+                          <td>Agents Stasis starts itself.</td>
                           <td>Any guarded process, including ones found by <IC>--auto-discover</IC>.</td>
                         </tr>
                         <tr>
@@ -1057,7 +1065,7 @@ $ cassandra --rollback incident-20261219T101500123456Z`}
 
                 <Sub title="Verifying an incident">
                   <Code>
-{`$ cassandra --verify quarantine_vault/incident-20261019T220631000000Z
+{`$ stasis --verify quarantine_vault/incident-20261019T220631000000Z
 OK  5 files verified
 $ echo $?
 0
@@ -1100,11 +1108,11 @@ $ sha256sum -c MANIFEST.sha256`}
                 <Sub title="Building a release">
                   <Code>
 {`$ scripts/build_release.sh
-# → dist/cassandra-0.2.0-linux-x86_64.tar.gz
-# → dist/cassandra-0.2.0-linux-x86_64.tar.gz.sha256`}
+# → dist/stasis-0.3.0-linux-x86_64.tar.gz
+# → dist/stasis-0.3.0-linux-x86_64.tar.gz.sha256`}
                   </Code>
                   <P>
-                    One Nuitka standalone binary, the eBPF helper, the probes
+                    A Nuitka standalone build, the eBPF helper, the probes
                     object, a systemd unit file, an install script, and a
                     SHA 256. No Python runtime on the target.
                   </P>
@@ -1112,12 +1120,12 @@ $ sha256sum -c MANIFEST.sha256`}
 
                 <Sub title="Bare metal (systemd)">
                   <Code>
-{`$ tar -xzf cassandra-0.2.0-linux-x86_64.tar.gz
-$ cd cassandra-0.2.0-linux-x86_64
+{`$ tar -xzf stasis-0.3.0-linux-x86_64.tar.gz
+$ cd stasis-0.3.0-linux-x86_64
 $ sudo ./install.sh --enable --start
-# unit: /etc/systemd/system/cassandra.service
-# env:  /etc/cassandra/cassandra.env
-# caps: cap_bpf,cap_perfmon+ep on bin/cassandra-ebpf`}
+# unit: /etc/systemd/system/stasisd.service
+# env:  /etc/stasis/stasis.env
+# caps: cap_bpf,cap_perfmon+ep on bin/stasis-ebpf`}
                   </Code>
                 </Sub>
 
@@ -1126,9 +1134,9 @@ $ sudo ./install.sh --enable --start
 {`$ docker compose -f deploy/docker/docker-compose.yml up -d`}
                   </Code>
                   <P>
-                    The compose file ships two services: the guard and a
-                    bind mounted vault. An Ollama service is optional and
-                    commented out; the default points at
+                    The compose file runs one service, the guard, with the
+                    vault in a named volume. Ollama is not included; the
+                    default points at
                     <IC>host.docker.internal:11434</IC>.
                   </P>
                 </Sub>
@@ -1138,7 +1146,7 @@ $ sudo ./install.sh --enable --start
 {`$ kubectl apply -k deploy/kubernetes
 # DaemonSet, one pod per node
 # edit deploy/kubernetes/kustomization.yaml  → image
-# edit deploy/kubernetes/configmap.yaml       → CASSANDRA_MATCH_CMD, CASSANDRA_OLLAMA_URL`}
+# edit deploy/kubernetes/configmap.yaml       → STASIS_MATCH_CMD, STASIS_OLLAMA_URL`}
                   </Code>
                 </Sub>
 
@@ -1152,7 +1160,7 @@ $ sudo ./install.sh --enable --start
                     sink, so a slow sink never delays a freeze.
                   </P>
                   <Code>
-{`CASSANDRA_EXPORT="stdout,file=/var/log/cassandra/events.jsonl,metrics=0.0.0.0:9464"`}
+{`STASIS_EXPORT="stdout,file=/var/log/stasis/events.jsonl,metrics=0.0.0.0:9464"`}
                   </Code>
                 </Sub>
               </Section>
@@ -1164,8 +1172,8 @@ $ sudo ./install.sh --enable --start
                 docHref={`${REPO_DOCS}/development.md`}
                 lead={
                   <>
-                    The core is pure Python with one runtime dependency
-                    (<IC>psutil</IC>). The tests use <IC>pytest</IC> and a
+                    The core is pure Python with three runtime dependencies
+                    (<IC>psutil</IC>, <IC>cryptography</IC>, <IC>pyyaml</IC>). The tests use <IC>pytest</IC> and a
                     local fake Ollama. No GPU, no model, no network required
                     to work on the pipeline.
                   </>
@@ -1173,8 +1181,8 @@ $ sudo ./install.sh --enable --start
               >
                 <Sub title="Setup">
                   <Code>
-{`$ git clone <your-fork> project_cassandra
-$ cd project_cassandra
+{`$ git clone <your-fork> stasis
+$ cd stasis
 $ python3 -m venv venv && source venv/bin/activate
 $ pip install -r requirements.txt -r requirements-dev.txt
 $ pytest -q`}
@@ -1204,8 +1212,8 @@ class MyScorer:
         return risk, [risk, 1 - risk]
 
 
-from core import CassandraCore
-core = CassandraCore(threshold=0.75, scorer=MyScorer())`}
+from core import StasisCore
+core = StasisCore(threshold=0.75, scorer=MyScorer())`}
                   </Code>
                 </Sub>
 
@@ -1239,11 +1247,9 @@ core = CassandraCore(threshold=0.75, scorer=MyScorer())`}
                 docHref={`${REPO_DOCS}/testing.md`}
                 lead={
                   <>
-                    The project ships four hundred and forty eight
-                    unprivileged tests and sixty six privileged eBPF tests.
-                    The unprivileged suite needs nothing but Python. The
-                    privileged suite needs a real kernel with BTF; it skips
-                    cleanly on everything else.
+                    The suite has 617 tests. Without root on Linux, 523 run
+                    and 94 skip. The privileged tests need root, a built
+                    helper and a kernel with BTF.
                   </>
                 }
               >
@@ -1251,11 +1257,11 @@ core = CassandraCore(threshold=0.75, scorer=MyScorer())`}
                   <Code>
 {`$ pip install -r requirements-dev.txt
 $ pytest -q
-# 448 passed, 66 skipped in 4m 11s
+# 523 passed, 94 skipped
 
 # With root, on a real kernel:
-$ sudo -E $(which pytest) -q tests/test_ebpf_*.py
-# 66 passed in 1m 48s`}
+$ make -C ebpf
+$ sudo -E $(which pytest) -q tests/test_ebpf*.py tests/test_policy_engine.py`}
                   </Code>
                 </Sub>
 
@@ -1278,15 +1284,22 @@ $ sudo -E $(which pytest) -q tests/test_ebpf_*.py
 
                 <Sub title="Load test">
                   <Code>
-{`$ python scripts/loadtest_ebpf.py --agents 50 --seconds 10
-agents          50
-events/sec      970,338 total · 19,407 per agent
+{`$ python scripts/loadtest_ebpf.py --agents 50 --duration 10
+
+# one run on a 24 core WSL2 host
+ops/sec         970,338 total · 19,407 per agent
 read            44,758 events/s
-dropped         1,506 of 456,232  (0.33%)
+ring full       1,506 of 456,232  (0.33%)
 p50 delivery    157.9 ms
 p99 delivery    363.3 ms
 max delivery    421.5 ms`}
                   </Code>
+                  <P>
+                    The 0.33% counts only events lost to a full ring buffer.
+                    Bulk events shed by the per agent rate limit are not in
+                    it, and can far outnumber the events delivered; see the
+                    overload table in <IC>docs/ebpf.md</IC>.
+                  </P>
                 </Sub>
               </Section>
 
@@ -1297,7 +1310,7 @@ max delivery    421.5 ms`}
                 docHref={`${REPO_DOCS}/integrations.md`}
                 lead={
                   <>
-                    CASSANDRA can act on its own kernel events or on events
+                    Stasis can act on its own kernel events or on events
                     produced by Tetragon or Falco. It can correlate across a
                     swarm of agents. It can export its scored rules as a
                     Tetragon <IC>TracingPolicy</IC> or a set of Falco rules.
@@ -1306,11 +1319,11 @@ max delivery    421.5 ms`}
               >
                 <Sub title="Using Tetragon or Falco as the sensor">
                   <Code>
-{`$ cassandra --pid 4242 --telemetry agent.log \\
+{`$ stasis --pid 4242 --telemetry agent.log \\
       --intent "..." \\
       --source tetragon            # reads \`tetra getevents -o json\`
 
-$ cassandra --pid 4242 --telemetry agent.log \\
+$ stasis --pid 4242 --telemetry agent.log \\
       --intent "..." \\
       --source falco               # follows the Falco json_output pipe`}
                   </Code>
@@ -1338,11 +1351,9 @@ $ cassandra --pid 4242 --telemetry agent.log \\
 
                 <Sub title="Exporting a lockdown policy">
                   <Code>
-{`$ cassandra --record-policy /tmp/clean.jsonl -- python agent.py
-$ cassandra --export-policy /tmp/clean.jsonl \\
-      --format tetragon > tracing.yaml
-$ cassandra --export-policy /tmp/clean.jsonl \\
-      --format falco    > rules.yaml`}
+{`$ stasis --pid 4242 --telemetry agent.log --ebpf \\
+      --export-policy tetragon --policy-name coder \\
+      --policy-out coder-policy.yaml      # or: --export-policy falco`}
                   </Code>
                   <P>
                     Record a known good run, then compile its syscall shape
@@ -1371,7 +1382,7 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
               >
                 <Sub title="Trust boundaries">
                   <P>
-                    CASSANDRA trusts the kernel and the operating system
+                    Stasis trusts the kernel and the operating system
                     distribution it runs on. It trusts its own code and its
                     signing material. It does not trust the agent process or
                     anything that process writes, including its log. It does
@@ -1386,7 +1397,7 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
                     Enable BTF and the hard layer. Enable the encrypted vault
                     and store its passphrase off host. Run the exporter to a
                     write once sink (syslog over TLS, S3 Object Lock, a WORM
-                    SIEM). Keep <IC>CASSANDRA_AUDIT_KEEP_ALIVE=0</IC> on an
+                    SIEM). Keep <IC>STASIS_AUDIT_KEEP_ALIVE=0</IC> on an
                     audit host that is multi tenant. Rotate the signing key
                     if you issue licenses. Audit the sudoers fragment
                     installed by the release.
@@ -1411,7 +1422,7 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
                 docHref={`${REPO_DOCS}/licensing.md`}
                 lead={
                   <>
-                    CASSANDRA runs straight after a clone or a release
+                    Stasis runs straight after a clone or a release
                     download. With no license file it starts in <em>open
                     mode</em>, every feature on, no agent cap. A license file
                     is optional and is checked offline against a signature.
@@ -1422,7 +1433,7 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
                 <Sub title="Open mode">
                   <P>
                     No file, no server call, no telemetry. The strict gate is
-                    reinstated by setting <IC>CASSANDRA_REQUIRE_LICENSE=1</IC>
+                    reinstated by setting <IC>STASIS_REQUIRE_LICENSE=1</IC>
                     in the environment or the systemd unit. With the gate on
                     and no valid license present, the guard refuses to start
                     and prints a short message pointing at the licensing
@@ -1479,7 +1490,7 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
                 title="Caveats &amp; warnings"
                 lead={
                   <>
-                    The things v0.2.0 does not do, the places it is thin, and
+                    The things v0.3.0 does not do, the places it is thin, and
                     the known traps. Containment tools die when they
                     overpromise; the version after this one will either close
                     these, or the notes will say why it cannot.
@@ -1496,22 +1507,22 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
                   </Callout>
 
                   <Callout kind="warn" title="--hold is a prototype">
-                    The synchronous hold needs a seccomp listener. One test
-                    on a standard kernel blocked its own python child. Treat
-                    it as experimental and do not run it on a host you care
+                    The synchronous hold needs a seccomp listener, which WSL2
+                    and some container runtimes already use. Treat it as
+                    experimental and do not run it on a host you care
                     about.
                   </Callout>
 
                   <Callout kind="warn" title="Detection, mostly after the fact">
                     Most attacker payloads finish in under a second.
-                    CASSANDRA seals the incident reliably; stopping the
+                    Stasis seals the incident reliably; stopping the
                     action requires <IC>--ebpf-enforce</IC> or
                     <IC>--hold</IC>. Without those, expect freeze and seal,
                     not prevention.
                   </Callout>
 
                   <Callout kind="warn" title="Not an antivirus for the whole host">
-                    CASSANDRA guards the agents you tell it to and observes
+                    Stasis guards the agents you tell it to and observes
                     the rest. A broad <IC>--match-cmd</IC> would freeze your
                     shells. Set the regex tightly.
                   </Callout>
@@ -1536,7 +1547,7 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
                     Every open file, every socket, every mapped region is
                     still there. Do not reboot the host as a shortcut. Dump
                     the state through the TUI inspector, through
-                    <IC>cassandra --verify</IC>, or through
+                    <IC>stasis --verify</IC>, or through
                     <IC>gcore &lt;pid&gt;</IC> if you need a full memory
                     image, before you make the stop permanent.
                   </Callout>
@@ -1601,12 +1612,12 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
                     <span aria-hidden>↗</span>
                   </a>
                   <a
-                    href={`${REPO}/releases/tag/v0.2.0`}
+                    href={`${REPO}/releases/tag/v0.3.0`}
                     target="_blank"
                     rel="noreferrer"
                     className="btn"
                   >
-                    Download v0.2.0
+                    Download v0.3.0
                     <span aria-hidden>↓</span>
                   </a>
                   <a

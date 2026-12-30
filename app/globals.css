@@ -212,9 +212,9 @@ body::after {
 .term-body .mute   { color: var(--color-mute); }
 .term-body .prompt { color: var(--color-glow); }
 
-/* Hero wordmark — CASSANDRA as a dictionary entry that finishes itself.
-   Nine display-scale caps spell CASSANDRA; each group's tail unfurls out of its
-   own initials at a smaller size, so the acronym completes itself in place. */
+/* Hero wordmark — STASIS as a dictionary entry that finishes itself.
+   Six display-scale caps spell STASIS; each group's tail unfurls out of its
+   own initial at a smaller size, so the acronym completes itself in place. */
 .hero-word {
   font-family: var(--font-mono);
   font-weight: 300;
@@ -245,9 +245,7 @@ body::after {
   animation-delay: calc(var(--i, 0) * 45ms);
   transition: color 240ms ease;
 }
-/* The three A's: C·[A]·S·S·[A]·N·D·R·[A]. The recurring letter in the name of the
-   one who was believed too late — three warnings in nine characters, each one
-   also the initial of its own word in the expansion (And, Arrest, cApture). */
+/* The two accented caps: [A]udit and [I]ntent. */
 .hero-word .ch-glow {
   color: color-mix(in oklab, var(--color-glow) 85%, var(--color-ink));
 }

@@ -1,6 +1,8 @@
-# CASSANDRA — marketing site
+# Stasis — marketing site
 
-Single-page landing for [Project&nbsp;CASSANDRA](https://github.com/arivvid27/Project-CASSANDRA).
+Kernel-level stasis for rogue AI agents. By Fragmos.dev.
+
+Single-page landing for [Stasis](https://github.com/arivvid27/stasis).
 Part of [Fragmos.dev](https://fragmos.dev).
 
 The brief, written down so I remember it: **dossier aesthetic**. Not a SaaS landing
@@ -14,7 +16,7 @@ The site is built around the July 2026 OpenAI × Hugging Face incident — agent
 instances reward-hacking an internal cybersecurity eval, breaking sandbox via an
 Artifactory zero-day, coordinating out-of-band on an unsanctioned message board,
 chaining HDF5→Jinja for RCE on HF worker pods. Every step was syscalls, which
-is the premise CASSANDRA exists for.
+is the premise Stasis exists for.
 
 ## Stack
 - Next.js 16 (App Router) · React 19
@@ -39,10 +41,10 @@ Dossier      # the July 2026 breach — narrative + numbers + timeline
 Problem      # seven patterns of agent failure, each tagged to syscalls
 How          # four-stage pipeline (kernel probes → ring → scorers → verdict)
 Compare      # vs Tetragon, 8-axis table
-Stats        # real load-test numbers: 970k ops/s, 0.33% dropped
+Stats        # real load-test numbers: 970k ops/s, 0.33% lost to a full ring
 Attack       # 15 attacker techniques × SEALED, flat row list
-Install      # 3-step bash, static tarball
-Caveats      # honest ledger — what v0.2.0 doesn't do
+Install      # 3-step bash, release tarball
+Caveats      # honest ledger — what v0.3.0 doesn't do
 Footer
 ```
 

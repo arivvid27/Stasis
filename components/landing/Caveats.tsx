@@ -9,12 +9,12 @@ const KNOWN = [
   {
     n: "02",
     h: "--hold is a prototype",
-    b: "The synchronous hold needs a seccomp listener. One test on a standard kernel blocked its own python child. Treat it as experimental.",
+    b: "The synchronous hold needs a seccomp listener, which WSL2 and some container runtimes already use. Treat it as experimental.",
   },
   {
     n: "03",
     h: "Detection, mostly after the fact",
-    b: "Most attacker payloads finish in under a second. CASSANDRA seals the incident; stopping the action needs --ebpf-enforce or --hold.",
+    b: "Most attacker payloads finish in under a second. Stasis seals the incident; stopping the action needs --ebpf-enforce or --hold.",
   },
   {
     n: "04",
@@ -49,7 +49,7 @@ export function Caveats() {
             The <em>honest</em> ledger.
           </Reveal>
           <Reveal as="p" delay={120} className="copy">
-            Containment tools die when they overpromise. Here&rsquo;s what v0.2.0
+            Containment tools die when they overpromise. Here&rsquo;s what v0.3.0
             doesn&rsquo;t cover yet. The version after will, or the notes will
             say why it can&rsquo;t.
           </Reveal>

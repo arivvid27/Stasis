@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy.sh. Ship the Cassandra marketing site to Vercel.
+# deploy.sh. Ship the Stasis marketing site to Vercel.
 #
 # Usage:
 #   ./deploy.sh              # preview deploy (unique vercel.app URL)
@@ -8,7 +8,7 @@
 #
 # First run on a new machine: vercel will walk you through linking this folder
 # to a project. Pick the Fragmos scope and either link an existing project or
-# create a new one named `cassandra`. The link is saved in .vercel/project.json
+# create a new one named `stasis`. The link is saved in .vercel/project.json
 # and every run after that is non-interactive.
 #
 # Requirements: node + npm (used once to run `npx vercel@latest`). Vercel's CLI
@@ -32,7 +32,7 @@ for a in "${VERCEL_ARGS[@]:-}"; do
   [ "$a" = "--prod" ] && mode="production"
 done
 
-echo "→ cassandra site · deploying ($mode)"
+echo "→ stasis site · deploying ($mode)"
 
 if [ "$SKIP_BUILD" -eq 0 ]; then
   echo "→ local build check"

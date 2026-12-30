@@ -64,7 +64,7 @@ export function Problem() {
               went wrong in&nbsp;<em>syscalls.</em>
             </Reveal>
             <Reveal as="p" delay={160} className="copy mt-8 max-w-[44ch]">
-              Log aggregators and policy engines read what the agent prints. CASSANDRA
+              Log aggregators and policy engines read what the agent prints. Stasis
               reads what the kernel does on its behalf. The former can be lied to, or
               ignored, or never consulted at all. The latter is the ground truth
               recorded one layer below the agent&rsquo;s intent.

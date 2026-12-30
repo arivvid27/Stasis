@@ -11,19 +11,18 @@ type HeroGroup = {
 };
 
 /**
- * CASSANDRA, unfurled inline.
- *   CApture · Syscall · Suspension · And · Neural · DRift · Arrest
- * The caps stay at display scale (nine of them, spelling CASSANDRA); each group's
- * tail unfurls out of its own initials so the acronym finishes itself in place.
+ * STASIS, unfurled inline.
+ *   Syscall · Telemetry · Audit · Suspension & Intent · Supervisor
+ * The caps stay at display scale (six of them, spelling STASIS); each group's
+ * tail unfurls out of its own initial so the acronym finishes itself in place.
  */
 const GROUPS: readonly HeroGroup[] = [
-  { caps: [{ ch: "C", tone: "ink"  }, { ch: "A", tone: "glow" }], tail: "pture",     label: "Capture"    },
-  { caps: [{ ch: "S", tone: "ink"  }],                              tail: "yscall",    label: "Syscall"    },
-  { caps: [{ ch: "S", tone: "ink"  }],                              tail: "uspension", label: "Suspension" },
-  { caps: [{ ch: "A", tone: "glow" }],                              tail: "nd",        label: "And"        },
-  { caps: [{ ch: "N", tone: "ink"  }],                              tail: "eural",     label: "Neural"     },
-  { caps: [{ ch: "D", tone: "ink"  }, { ch: "R", tone: "ink"  }], tail: "ift",       label: "Drift"      },
-  { caps: [{ ch: "A", tone: "glow" }],                              tail: "rrest",     label: "Arrest"     },
+  { caps: [{ ch: "S", tone: "ink"  }], tail: "yscall",      label: "Syscall"    },
+  { caps: [{ ch: "T", tone: "ink"  }], tail: "elemetry",    label: "Telemetry"  },
+  { caps: [{ ch: "A", tone: "glow" }], tail: "udit",        label: "Audit"      },
+  { caps: [{ ch: "S", tone: "ink"  }], tail: "uspension &", label: "Suspension and" },
+  { caps: [{ ch: "I", tone: "glow" }], tail: "ntent",       label: "Intent"     },
+  { caps: [{ ch: "S", tone: "ink"  }], tail: "upervisor",   label: "Supervisor" },
 ];
 
 export function Hero() {
@@ -41,8 +40,8 @@ export function Hero() {
     opacity: "calc(1 - var(--p, 0) * 1.6)",
   };
 
-  // Running index across all nine CASSANDRA caps so the rise stagger is continuous
-  // (C=0 … A=8) regardless of which group each letter belongs to.
+  // Running index across all six STASIS caps so the rise stagger is continuous
+  // (S=0 … S=5) regardless of which group each letter belongs to.
   let capIndex = 0;
 
   return (
@@ -57,8 +56,8 @@ export function Hero() {
           <div className="mb-8 grid gap-4 border-y border-[color:var(--color-line)] py-3 font-mono text-[11px] text-[color:var(--color-mute)] sm:grid-cols-[auto_1fr_auto] sm:gap-10">
             <span>
               <span className="text-[color:var(--color-mute-low)]">file &nbsp;</span>
-              <span className="text-[color:var(--color-ink)]">v0.2.0</span>
-              <span className="text-[color:var(--color-mute-low)]"> · released 2026-12-18</span>
+              <span className="text-[color:var(--color-ink)]">v0.3.0</span>
+              <span className="text-[color:var(--color-mute-low)]"> · by Fragmos.dev</span>
             </span>
             <span className="sm:text-center">
               <span className="text-[color:var(--color-mute-low)]">build &nbsp;</span>
@@ -71,7 +70,7 @@ export function Hero() {
           </div>
 
           <h1
-            aria-label="Project CASSANDRA: Capture, Syscall Suspension, And Neural Drift Arrest"
+            aria-label="Stasis: Syscall Telemetry, Audit, Suspension and Intent Supervisor"
             className="hero-word"
           >
             {GROUPS.map((g, gi) => (
@@ -101,11 +100,11 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 font-mono text-[12px] leading-relaxed tracking-[0.18em] text-[color:var(--color-mute)] sm:text-[13px]">
-            /kəˈsændrə/
+            /ˈsteɪsɪs/
             <span className="mx-2 text-[color:var(--color-mute-low)]">·</span>
             n.
             <span className="mx-2 text-[color:var(--color-mute-low)]">·</span>
-            the one who was believed too late
+            a state in which nothing moves
           </p>
         </div>
 
@@ -115,28 +114,28 @@ export function Hero() {
         >
           <div>
             <p className="font-serif text-[clamp(1.4rem,2.6vw,2.1rem)] font-light italic leading-snug tracking-tight text-[color:var(--color-ink)]">
-              Kernel level containment for rogue&nbsp;AI&nbsp;agents.
+              Kernel-level stasis for rogue&nbsp;AI&nbsp;agents.
               <span className="caret ml-1" aria-hidden />
             </p>
             <p className="copy mt-6 max-w-[58ch]">
               Agents that write code, browse the web and hold credentials fail in ways
               that look like ordinary activity: a read of <code className="font-mono text-[0.95em] text-[color:var(--color-cyan)]">~/.ssh</code>,
-              a shell that opens a socket, a rename that encrypts a tree. CASSANDRA
+              a shell that opens a socket, a rename that encrypts a tree. Stasis
               watches them from the kernel, scores what they do in flight, and freezes
               the process before damage spreads.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="https://github.com/arivvid27/Project-CASSANDRA/releases/tag/v0.2.0"
+                href="https://github.com/arivvid27/stasis/releases/tag/v0.3.0"
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-primary"
               >
                 <span aria-hidden>↓</span>
-                Download the v0.2.0 tarball
+                Download the v0.3.0 tarball
               </a>
               <a
-                href="https://github.com/arivvid27/Project-CASSANDRA"
+                href="https://github.com/arivvid27/stasis"
                 target="_blank"
                 rel="noreferrer"
                 className="btn"
@@ -158,10 +157,10 @@ export function Hero() {
 
           <div className="term w-full text-left">
             <div className="term-bar">
-              <span>cassandra · guard &nbsp;<span className="dim">· ttyS0</span></span>
+              <span>stasis · guard &nbsp;<span className="dim">· ttyS0</span></span>
             </div>
             <pre className="term-body">
-              <span className="prompt">$</span> sudo cassandra --auto-discover \
+              <span className="prompt">$</span> sudo stasis --auto-discover \
               {"\n"}    --match-cmd <span className="cyan">{"'(claude|codex|aider)[^ ]*'"}</span> \
               {"\n"}    --ebpf --ebpf-node --ebpf-enforce
               {"\n"}

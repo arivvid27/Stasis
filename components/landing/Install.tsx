@@ -19,20 +19,20 @@ export function Install() {
               <em>One command.</em>
             </Reveal>
             <Reveal as="p" delay={120} className="copy mt-8 max-w-[42ch]">
-              Statically bundled with Nuitka. The eBPF helper ships with it. No runtime
-              dependencies beyond a Linux kernel with BTF enabled.
+              Compiled with Nuitka, so no Python is needed on the target. The eBPF helper
+              ships with it and needs libbpf, libelf, zlib and a kernel with BTF.
             </Reveal>
             <Reveal as="div" delay={220} className="mt-10 flex flex-wrap gap-3">
               <a
-                href="https://github.com/arivvid27/Project-CASSANDRA/releases/tag/v0.2.0"
+                href="https://github.com/arivvid27/stasis/releases/tag/v0.3.0"
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-primary"
               >
-                <span aria-hidden>↓</span> v0.2.0 tarball
+                <span aria-hidden>↓</span> v0.3.0 tarball
               </a>
               <a
-                href="https://github.com/arivvid27/Project-CASSANDRA/blob/main/docs/deployment.md"
+                href="https://github.com/arivvid27/stasis/blob/main/docs/deployment.md"
                 target="_blank"
                 rel="noreferrer"
                 className="btn"
@@ -48,22 +48,23 @@ export function Install() {
             </div>
             <pre className="term-body">
               <span className="mute"># 1. Download &amp; verify</span>
-              {"\n"}<span className="prompt">$</span> curl -LO https://github.com/arivvid27/Project-CASSANDRA/releases/download/v0.2.0/cassandra-0.2.0-linux-x86_64.tar.gz
-              {"\n"}<span className="prompt">$</span> sha256sum -c cassandra-0.2.0-linux-x86_64.tar.gz.sha256
-              {"\n"}<span className="ok">cassandra-0.2.0-linux-x86_64.tar.gz: OK</span>
+              {"\n"}<span className="prompt">$</span> curl -LO https://github.com/arivvid27/stasis/releases/download/v0.3.0/stasis-0.3.0-linux-x86_64.tar.gz
+              {"\n"}<span className="prompt">$</span> curl -LO https://github.com/arivvid27/stasis/releases/download/v0.3.0/SHA256SUMS.txt
+              {"\n"}<span className="prompt">$</span> sha256sum -c SHA256SUMS.txt --ignore-missing
+              {"\n"}<span className="ok">stasis-0.3.0-linux-x86_64.tar.gz: OK</span>
               {"\n"}
               {"\n"}<span className="mute"># 2. Unpack &amp; install</span>
-              {"\n"}<span className="prompt">$</span> tar -xzf cassandra-0.2.0-linux-x86_64.tar.gz
-              {"\n"}<span className="prompt">$</span> cd cassandra-0.2.0-linux-x86_64
+              {"\n"}<span className="prompt">$</span> tar -xzf stasis-0.3.0-linux-x86_64.tar.gz
+              {"\n"}<span className="prompt">$</span> cd stasis-0.3.0-linux-x86_64
               {"\n"}<span className="prompt">$</span> sudo ./install.sh
-              {"\n"}<span className="ok">+ setcap cap_bpf,cap_perfmon+ep bin/cassandra-ebpf</span>
-              {"\n"}<span className="ok">+ systemd unit: cassandra.service (not enabled)</span>
+              {"\n"}<span className="ok">+ setcap cap_bpf,cap_perfmon+ep bin/stasis-ebpf</span>
+              {"\n"}<span className="ok">+ systemd unit: stasisd.service (not enabled)</span>
               {"\n"}
               {"\n"}<span className="mute"># 3. Guard an agent</span>
-              {"\n"}<span className="prompt">$</span> cassandra --auto-discover <span className="cyan">\</span>
-              {"\n"}      --match-cmd <span className="cyan">{"'(claude|codex|aider)[^ ]*'"}</span> <span className="cyan">\</span>
-              {"\n"}      --ebpf --ebpf-node
-              {"\n"}<span className="ok">cassandra 0.2.0 ready</span>  · 65 probes attached
+              {"\n"}<span className="prompt">$</span> sudoedit /etc/stasis/stasis.env
+              {"\n"}<span className="mute">  STASIS_MATCH_CMD=(claude|codex|aider)</span>
+              {"\n"}<span className="prompt">$</span> sudo systemctl enable --now stasisd
+              {"\n"}<span className="prompt">$</span> journalctl -u stasisd -f
             </pre>
           </Reveal>
         </div>

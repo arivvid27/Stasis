@@ -19,7 +19,7 @@ const STAGES = [
     n: "03",
     name: "Scorers",
     body:
-      "A rule based layer tags syscall patterns (System 1). A small learned scorer weighs them. An LLM auditor adjudicates the grey area. Each scorer runs independently; losing one does not blind the others.",
+      "System 1 is one scorer, either the Laya model or a rule based baseline. When it flags a window, System 2, an LLM auditor, judges it. Kernel deny lists work without either.",
     tag: "System 1 + System 2",
   },
   {

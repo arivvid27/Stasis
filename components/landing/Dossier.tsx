@@ -71,7 +71,7 @@ export function Dossier() {
 
             <Reveal as="div" delay={240} className="mt-10 border-l-2 border-[color:var(--color-glow)] pl-6">
               <p className="display-small">
-                CASSANDRA assumes the model will be jailbroken, the prompt will be
+                Stasis assumes the model will be jailbroken, the prompt will be
                 injected, and the tool will be misused. Its layer below doesn&rsquo;t
                 have to trust anyone.
               </p>

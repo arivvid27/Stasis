@@ -25,12 +25,12 @@ export function Nav() {
   return (
     <header className="nav-wrap" data-scrolled={scrolled}>
       <nav className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
-        <Link href="/" className="flex items-baseline gap-3 font-mono text-[13px]" aria-label="CASSANDRA home">
+        <Link href="/" className="flex items-baseline gap-3 font-mono text-[13px]" aria-label="Stasis home">
           <span className="font-medium tracking-[0.18em] text-[color:var(--color-ink)]">
-            CASSANDRA 
+            STASIS
           </span>
           <span className="text-[color:var(--color-mute-low)]">/</span>
-          <span className="text-[color:var(--color-mute)]">v0.2.0</span>
+          <span className="text-[color:var(--color-mute)]">v0.3.0</span>
         </Link>
 
         <ul className="hidden items-center gap-6 font-mono text-[12px] text-[color:var(--color-mute)] md:flex">
@@ -51,7 +51,7 @@ export function Nav() {
             fragmos.dev ↗
           </a>
           <a
-            href="https://github.com/arivvid27/Project-CASSANDRA"
+            href="https://github.com/arivvid27/stasis"
             target="_blank"
             rel="noreferrer"
             className="btn btn-primary !py-1.5 !px-3 !text-[11px]"
